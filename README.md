@@ -157,15 +157,13 @@ Selected contributions, with merged work separated from proposals still under re
 
 | Project | PR | Contribution |
 |---------|----|--------------|
-| **Salesforce tough-cookie** | [#650](https://github.com/salesforce/tough-cookie/pull/650) | Cookie-name validation against the HTTP token grammar, with regression tests. Merged 9 October 2026. |
+| *Salesforce tough-cookie* | [#650](https://github.com/salesforce/tough-cookie/pull/650) | Cookie-name validation against the HTTP token grammar, with regression tests. Merged 9 October 2026. |
 
 ### 🔧 Open for Review
 
 | Project | PR | Contribution |
 |---------|----|--------------|
-| **Google Jib** | [#4536](https://github.com/GoogleContainerTools/jib/pull/4536) | Proposed realm-host trust checks to prevent registry credentials being sent to an unrelated token server. |
-| **Node.js Undici** | [#5973](https://github.com/nodejs/undici/pull/5973) | Test guards that fail on unexpected disconnects in pipeline GET and echo tests. |
-
+| *Javalin* | [#2663](https://github.com/javalin/javalin/pull/2663) | GraalVM native-image reachability metadata plus a native-image smoke-test CI job (tracking issue #2628). All CI checks passing, awaiting maintainer review. |
 ---
 
 ## 💭 Philosophy
