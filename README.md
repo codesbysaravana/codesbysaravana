@@ -100,29 +100,42 @@
 <div align="left">
 
 ### 🔩 MicrOps
-#### *Low-Code DevOps Automation Platform*
+#### *Self-hosted deployment platform on AWS*
 
 </div>
 
-> **Visual workflows for build, test, deploy, and infrastructure operations - built backend-first.**
+> **Paste a Git repo, get a running service. Built solo, with live build logs.**
 
-MicrOps gives engineering teams a visual interface to design and execute DevOps pipelines - without writing boilerplate config from scratch. Behind the clean UI sits a backend engineered for reliability: workflow orchestration, cloud integrations, and automation pipelines tied together with modern development practices.
+MicrOps inspects a repository, builds it into a container on an isolated GitHub Actions runner, pushes the image to Amazon ECR and runs it on ECS Fargate behind an Application Load Balancer. Build logs stream to the dashboard over Server-Sent Events, failed builds get a root-cause suggestion (16 deterministic rules, OpenAI fallback), and idle apps scale to zero after 15 minutes. AWS access from the build runners uses GitHub OIDC, with no stored keys.
 
-```
- ┌──────────────┐     ┌──────────────┐     ┌──────────────┐     ┌──────────────┐
- │    Build     │────▶│     Test     │────▶│    Deploy    │────▶│  Infra Ops   │
- └──────────────┘     └──────────────┘     └──────────────┘     └──────────────┘
-        │                    │                    │                    │
-        └────────────────────┴──────── Orchestrated by MicrOps ──────┘
-```
+**Stack:** TypeScript · Node.js · React · PostgreSQL · Redis / BullMQ · Docker · AWS (ECS Fargate, ECR, ALB) · GitHub Actions
 
-**Core Concepts:** `Workflow Orchestration` · `Cloud Integrations` · `Automation Pipelines` · `Backend-First Architecture`
+The repo's README lists its known issues.
 
-**Stack:** Node.js · Jenkins · AWS EC2/S3/ECR · Docker
+The host is stopped when not in use to control cost. The link below opens microps.in when it is up, and the always-on landing page and product tour when it is not (sign-in needs the main host).
 
-[→ View Project](http://microps.in/)
+[→ Live demo](https://saravanapriyanc.vercel.app/go/microps)
 <br/>
-[→ View Repo](https://github.com/codesbysaravana/Microps)
+[→ View Repo](https://github.com/codesbysaravana/microps)
+
+<br/>
+
+<div align="left">
+
+### ⚙️ CodePro (AetherCode)
+#### *Code-execution engine for college placement practice*
+
+</div>
+
+> **I built the code-execution engine behind St Joseph's College placement coding platform.**
+
+Submissions become BullMQ jobs in Redis, workers send code to Judge0 and poll for results, and results are pushed to the browser over SSE. It runs in production at St Joseph's, Chennai, from the `main` branch of my repo. From the public dashboard on 19 October 2026: 41,350 judge runs, 16,220 submissions, 814 registered students (all-time totals).
+
+**Stack:** Node.js · Judge0 · BullMQ · Redis · Docker
+
+[→ Metrics dashboard](https://grafana.stjosephsplacements.in/public-dashboards/b65e72b16769417c803e9001efa06da8)
+<br/>
+[→ View Repo](https://github.com/codesbysaravana/codepro)
 
 <br/>
 
@@ -151,7 +164,7 @@ Nephele connects microphone audio, speech recognition, a conversational LLM, and
 
 ## 🌍 Open Source
 
-Selected contributions, with merged work separated from proposals still under review. Status checked on 15 October 2026.
+Status checked on 5 December 2026.
 
 ### ✅ Merged
 
@@ -163,7 +176,11 @@ Selected contributions, with merged work separated from proposals still under re
 
 | Project | PR | Contribution |
 |---------|----|--------------|
-| *Javalin* | [#2663](https://github.com/javalin/javalin/pull/2663) | GraalVM native-image reachability metadata plus a native-image smoke-test CI job (tracking issue #2628). All CI checks passing, awaiting maintainer review. |
+| *Javalin* | [#2663](https://github.com/javalin/javalin/pull/2663) | GraalVM native-image reachability metadata plus a native-image smoke-test workflow. |
+| *Sequelize* | [#18555](https://github.com/sequelize/sequelize/pull/18555) | MariaDB: reject connections when the server does not support the requested charset. |
+| *Jib* | [#4536](https://github.com/GoogleContainerTools/jib/pull/4536) | Don't send credentials to an unrelated token server named in the WWW-Authenticate realm. |
+| *undici* | [#5973](https://github.com/nodejs/undici/pull/5973) | Test hardening: guard pipeline get and echo against unexpected disconnects. |
+
 ---
 
 ## 💭 Philosophy
@@ -181,16 +198,7 @@ Every project I've shipped has taught me something a tutorial never could - abou
 
 ## 📡 On The Radar
 
-```bash
-$ cat learning_progress.log
-
-  Advanced Backend Engineering   ████████░░░   actively building
-  System Design                  ██████░░░░░   deepening
-  Kubernetes                     ████░░░░░░░   exploring
-  Platform Engineering           ████░░░░░░░   exploring
-  Distributed Systems            ███░░░░░░░░   foundations
-  Data Structures & Algorithms   █████░░░░░░   practising daily
-```
+Currently learning and building: backend systems at scale, system design, distributed systems fundamentals, Kubernetes and platform engineering basics, and data structures and algorithms.
 
 ---
 
